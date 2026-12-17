@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b090d" />
+  <meta name="description" content="PROJECT PHANTOM — a fictional interactive mystery archive." />
+  <title>PROJECT: PHANTOM — Restricted Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-mark">P<span>·</span></div>
+    <p class="eyebrow">DIRECTORATE OF ANOMALOUS RECORDS</p>
+    <div id="boot-log" class="boot-log" aria-live="polite"></div>
+    <div class="boot-progress"><span id="boot-progress-bar"></span></div>
+    <p class="boot-small">UNAUTHORIZED ACCESS IS A FICTIONAL STORY ELEMENT</p>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Phantom home">
+        <span class="brand-symbol">P<span>·</span></span>
+        <span class="brand-name">PHANTOM <small>ARCHIVE / 09</small></span>
+      </a>
+      <div class="top-status"><span class="status-dot"></span> ARCHIVE ONLINE <span class="status-divider">/</span> <span id="clock">00:00:00</span></div>
+      <button class="icon-button" id="sound-toggle" title="Toggle interface sounds" aria-label="Toggle interface sounds">♫ <span id="sound-label">SOUND OFF</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="red-line"></span> RESTRICTED COLLECTION // CASE 009</p>
+          <h1>Some things<br>are buried for<br><em>a reason.</em></h1>
+          <p class="hero-description">An incomplete archive. Seven missing minutes. One file that should not exist.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="enter-archive">ENTER THE ARCHIVE <span>↗</span></button>
+            <button class="text-button" id="open-transmission">PLAY TRANSMISSION <span>▷</span></button>
+          </div>
+          <div class="hero-footnote"><span class="tiny-square"></span> FICTIONAL INTERACTIVE EXPERIENCE <span class="footnote-line"></span> EST. 1998</div>
+        </div>
+        <div class="hero-art" aria-label="Abstract moon over a gothic archive illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="moon"></div>
+          <div class="tower tower-back"><i></i><i></i><i></i></div>
+          <div class="tower tower-front"><i></i><i></i><i></i><i></i></div>
+          <div class="arch arch-one"></div><div class="arch arch-two"></div>
+          <div class="art-crosshair crosshair-a"></div><div class="art-crosshair crosshair-b"></div>
+          <div class="art-label label-top">FIG. 09 — THE SILENT WITNESS</div>
+          <div class="art-label label-bottom">51° 30' 26.4"N <span>//</span> 00° 07' 39.0"W<br>IMAGE DATA CORRUPTED</div>
+          <div class="art-number">09</div>
+        </div>
+        <div class="hero-index">I <span></span> THE INVITATION</div>
+      </section>
+
+      <section class="ticker" aria-label="Archive warning">
+        <div class="ticker-track"><span>DO NOT TRUST THE TIMESTAMPS</span><b>✳</b><span>IF YOU HEAR YOUR NAME, DISCONNECT</span><b>✳</b><span>THE ARCHIVE REMEMBERS</span><b>✳</b><span>DO NOT TRUST THE TIMESTAMPS</span><b>✳</b><span>IF YOU HEAR YOUR NAME, DISCONNECT</span><b>✳</b></div>
+      </section>
+
+      <section class="archive-section section-shell" id="archive">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / DOCUMENT INDEX</p><h2>The restricted<br><em>collection.</em></h2></div>
+          <div class="section-aside"><span class="red-stamp">EYES ONLY</span><p>Recovered records are fragmented.<br>Some entries may react to your presence.</p></div>
+        </div>
+        <div class="archive-toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search records, names, keywords..." autocomplete="off" aria-label="Search archive records"></div>
+          <div class="filter-group" role="group" aria-label="Filter records">
+            <button class="filter active" data-filter="all">ALL FILES <span>06</span></button>
+            <button class="filter" data-filter="classified">CLASSIFIED</button>
+            <button class="filter" data-filter="recovered">RECOVERED</button>
+          </div>
+        </div>
+        <div class="file-grid" id="file-grid">
+          <button class="file-card" data-file="case-001" data-status="recovered" data-search="case 001 the house at blackwater missing persons witness">
+            <div class="file-top"><span class="file-type">CASE FILE / 001</span><span class="file-status recovered">RECOVERED</span></div>
+            <div class="file-icon house-icon"><span>⌂</span><i></i></div>
+            <h3>The House<br>at Blackwater</h3><p>Three witnesses. One empty house. No footprints in the snow.</p>
+            <div class="file-meta"><span>LAST UPDATED</span><span>14.02.1998</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+          <button class="file-card" data-file="case-002" data-status="classified" data-search="case 002 audio log room 14 recording voice">
+            <div class="file-top"><span class="file-type">AUDIO LOG / 002</span><span class="file-status classified">CLASSIFIED</span></div>
+            <div class="file-icon waveform"><span>▂▅▃▇▂▆▁</span><i></i></div>
+            <h3>Room 14<br>Audio Log</h3><p>A 43-second recording recovered from an unplugged receiver.</p>
+            <div class="file-meta"><span>DURATION</span><span>00:00:43</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+          <button class="file-card" data-file="case-003" data-status="recovered" data-search="case 003 incident report the seventh minute timeline">
+            <div class="file-top"><span class="file-type">INCIDENT / 003</span><span class="file-status recovered">RECOVERED</span></div>
+            <div class="file-icon clock-icon"><span>◷</span><i></i></div>
+            <h3>The Seventh<br>Minute</h3><p>Every clock in the building stopped at 02:17. Except one.</p>
+            <div class="file-meta"><span>SEVERITY</span><span>LEVEL IV</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+          <button class="file-card" data-file="case-004" data-status="classified" data-search="case 004 personnel director elias vale photograph">
+            <div class="file-top"><span class="file-type">PERSONNEL / 004</span><span class="file-status classified">CLASSIFIED</span></div>
+            <div class="file-icon portrait-icon"><span>◉</span><i></i></div>
+            <h3>Director<br>Elias Vale</h3><p>Personnel record of the last director to leave the facility.</p>
+            <div class="file-meta"><span>STATUS</span><span>UNCONFIRMED</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+          <button class="file-card" data-file="case-005" data-status="recovered" data-search="case 005 field notes the red door basement symbol">
+            <div class="file-top"><span class="file-type">FIELD NOTES / 005</span><span class="file-status recovered">RECOVERED</span></div>
+            <div class="file-icon door-icon"><span>▯</span><i></i></div>
+            <h3>The Red<br>Door</h3><p>Notes from an expedition that officially never happened.</p>
+            <div class="file-meta"><span>PAGE COUNT</span><span>08 / 12</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+          <button class="file-card missing-card" data-file="case-009" data-status="classified" data-search="case 009 phantom missing file you are here">
+            <div class="file-top"><span class="file-type">UNKNOWN / 009</span><span class="file-status classified">UNINDEXED</span></div>
+            <div class="file-icon question-icon"><span>?</span><i></i></div>
+            <h3>Project<br>Phantom</h3><p>This record was created after the archive was sealed.</p>
+            <div class="file-meta"><span>CREATED</span><span>JUST NOW</span></div>
+            <span class="file-arrow">↗</span>
+          </button>
+        </div>
+        <p id="no-results" class="no-results hidden">NO MATCHING RECORDS. TRY ANOTHER SEARCH TERM.</p>
+        <div class="archive-bottom"><span><i class="status-dot"></i> 06 RECORDS AVAILABLE</span><span>YOUR ACCESS IS BEING RECORDED <span class="blink">_</span></span></div>
+      </section>
+
+      <section class="terminal-section" id="terminal-section">
+        <div class="terminal-wrap">
+          <div class="terminal-heading"><div><p class="eyebrow">02 / INTERFACE</p><h2>Speak to the<br><em>machine.</em></h2></div><p class="terminal-intro">The archive's old command interface is still active. It may answer questions it was never designed to understand.</p></div>
+          <div class="terminal-window">
+            <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>PHANTOM_OS // LOCAL TERMINAL</span><span class="terminal-live">● LIVE</span></div>
+            <div id="terminal-output" class="terminal-output" aria-live="polite">
+              <p class="term-muted">PHANTOM OS [Version 0.9.7]</p>
+              <p class="term-muted">Type <b>help</b> to list available commands.</p>
+              <p class="term-warning">WARNING: This interface is a fictional simulation.</p>
+            </div>
+            <form id="terminal-form" class="terminal-form">
+              <label for="terminal-input"><span>guest@phantom:~$</span></label>
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Enter terminal command">
+              <button type="submit" aria-label="Submit command">↵</button>
+            </form>
+          </div>
+          <div class="command-hints"><span>TRY:</span><button data-command="help">help</button><button data-command="status">status</button><button data-command="whoami">whoami</button><button data-command="decrypt 009">decrypt 009</button></div>
+        </div>
+      </section>
+
+      <section class="transmission-section section-shell">
+        <div class="transmission-art"><div class="signal-ring"></div><div class="signal-ring ring-two"></div><div class="signal-core">ϟ</div><span class="signal-tag">SIGNAL LOST / 02:17 AM</span><div class="signal-coordinates">UNKNOWN ORIGIN<br>NO CARRIER DETECTED</div></div>
+        <div class="transmission-copy"><p class="eyebrow">03 / INCOMING TRANSMISSION</p><h2>Someone left<br>you a <em>message.</em></h2><p>The file is damaged. The voice is unverified. Playback is simulated — but the message itself is part of the mystery.</p><button class="primary-button" id="transmission-button">DECODE TRANSMISSION <span>↗</span></button><div id="transmission-message" class="transmission-message hidden"></div></div>
+      </section>
+
+      <section class="access-section">
+        <div class="access-inner"><p class="eyebrow">04 / CLEARANCE LEVEL</p><h2>Every secret has<br>a <em>key.</em></h2><p>Somewhere inside this archive is a protocol that was never documented.</p><div class="access-form"><input id="secret-input" type="text" placeholder="ENTER ACCESS PHRASE" autocomplete="off" aria-label="Enter secret access phrase"><button id="secret-submit" class="primary-button">UNLOCK <span>↗</span></button></div><p id="secret-feedback" class="secret-feedback" aria-live="polite">HINT: THE ARCHIVE HAS ALREADY TOLD YOU WHERE TO LOOK.</p><div id="secret-reveal" class="secret-reveal hidden"></div></div>
+        <div class="access-seal">P<span>·</span><small>DIRECTORATE<br>OF RECORDS</small></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#"><span class="brand-symbol">P<span>·</span></span><span class="brand-name">PHANTOM <small>ARCHIVE / 09</small></span></a>
+      <p>ALL RECORDS ARE FICTIONAL. ALL SECRETS ARE PART OF THE EXPERIENCE.</p>
+      <button id="reset-experience" class="footer-reset">RESET EXPERIENCE ↺</button>
+      <span class="footer-copy">© 1998—UNKNOWN</span>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-panel">
+      <button class="modal-close" id="modal-close" aria-label="Close file">×</button>
+      <div class="modal-topline"><span id="modal-code">CASE FILE / 001</span><span class="file-status recovered" id="modal-status">RECOVERED</span></div>
+      <p class="eyebrow" id="modal-category">INCIDENT REPORT</p>
+      <h2 id="modal-title">The House at Blackwater</h2>
+      <div class="modal-rule"></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-clue" class="modal-clue hidden"></div>
+      <div class="modal-actions"><button class="primary-button" id="save-clue">ADD TO CASE NOTES <span>+</span></button><button class="text-button" data-close-modal>CLOSE FILE <span>×</span></button></div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
